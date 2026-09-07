@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[Seungwoo Kang] — Portfolio</title>
+  <title>Seungwoo Kang — Research &amp; Music</title>
   <script>
     // Start at the top on refresh instead of restoring the previous scroll position.
     // A #section deep link is still honored.
@@ -1258,6 +1258,849 @@
         font-size: 10px;
       }
     }
+
+    /* ─────────────────────────────────────────────────────────────
+       2026 visual refresh — spacious academic / lab-style layout
+       ───────────────────────────────────────────────────────────── */
+    :root {
+      --text-primary: #111827;
+      --text-secondary: #344054;
+      --text-muted: #667085;
+      --border: #dfe6ef;
+      --bg: #ffffff;
+      --accent: #123f73;
+      --link: #174f8a;
+      --surface: #f5f8fc;
+      --surface-strong: #eaf1f8;
+      --max-width: 1180px;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: sticky;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom-color: rgba(17, 24, 39, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    nav .nav-inner {
+      max-width: 1280px;
+      height: 84px;
+      padding: 0 42px;
+    }
+
+    nav .nav-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: none;
+    }
+
+    nav ul { gap: 34px; }
+
+    nav ul a {
+      position: relative;
+      padding: 31px 0 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #344054;
+      letter-spacing: -0.01em;
+      text-transform: none;
+    }
+
+    nav ul a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 22px;
+      height: 2px;
+      background: var(--accent);
+      transition: right 0.2s ease;
+    }
+
+    nav ul a:hover::after { right: 0; }
+
+    main {
+      max-width: none;
+      padding: 0 0 112px;
+    }
+
+    main > section:not(#hero) {
+      width: min(calc(100% - 64px), var(--max-width));
+      margin: 0 auto;
+      padding-top: 112px;
+      scroll-margin-top: 72px;
+    }
+
+    #hero {
+      position: relative;
+      width: 100%;
+      min-height: 640px;
+      margin: 0;
+      padding: 84px max(40px, calc((100vw - 1180px) / 2)) 92px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      align-items: center;
+      gap: 76px;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(198, 216, 238, 0.62), transparent 34%),
+        linear-gradient(115deg, #f8fbff 0%, #eef4fb 100%);
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      left: -180px;
+      bottom: -250px;
+      border: 70px solid rgba(18, 63, 115, 0.06);
+      border-radius: 50%;
+    }
+
+    #hero .hero-left {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    #hero h1 {
+      max-width: 590px;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+      font-size: clamp(48px, 5vw, 68px);
+      font-weight: 750;
+      line-height: 1.08;
+      letter-spacing: -0.052em;
+    }
+
+    #hero h1 span {
+      display: block;
+      color: #5f6f82;
+    }
+
+    #hero .hero-about {
+      max-width: 610px;
+      margin-bottom: 26px;
+      color: #566579;
+      font-size: 16px;
+      line-height: 1.78;
+    }
+
+    #hero .hero-about a { color: var(--accent); }
+
+    #hero .hero-interests-label {
+      margin-bottom: 11px;
+      font-size: 13px;
+      color: #475467;
+    }
+
+    #hero .hero-interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    #hero .hero-interests li {
+      padding: 7px 12px;
+      border: 1px solid rgba(18, 63, 115, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+      color: #334e6f;
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+
+    #hero .hero-interests li::before { display: none; }
+
+    #hero .hero-cv {
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    #hero .hero-cv a {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #hero .hero-right {
+      position: relative;
+      z-index: 1;
+      width: 320px;
+      justify-self: end;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #hero .hero-right::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -28px;
+      right: -28px;
+      width: 72%;
+      height: 88%;
+      border-radius: 18px;
+      background: #cfdeee;
+    }
+
+    #hero .hero-photo-frame {
+      width: 320px;
+      height: 420px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(28, 48, 78, 0.22);
+      background: #cfdeee;
+    }
+
+    #hero .hero-photo {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      object-fit: cover;
+      object-position: 58% 60%;
+      transform: scale(1.12);
+      filter: saturate(0.83) contrast(1.04);
+    }
+
+    .icon-links {
+      margin-top: 0;
+      margin-right: 6px;
+    }
+
+    .icon-links a {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(18, 63, 115, 0.16);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--accent);
+      box-shadow: 0 8px 20px rgba(28, 48, 78, 0.08);
+    }
+
+    .icon-links a svg { fill: var(--accent); }
+    .icon-links a:hover { background: var(--accent); }
+    .icon-links a:hover svg { fill: #fff; }
+
+    .section-title {
+      margin-bottom: 42px;
+      padding: 0;
+      border: 0;
+      color: var(--text-primary);
+      font-size: clamp(34px, 4vw, 46px);
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      text-transform: none;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 3px;
+      margin-top: 18px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-item,
+    .project-item:last-child {
+      min-height: 310px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 10px 32px rgba(29, 50, 80, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(29, 50, 80, 0.12);
+    }
+
+    .project-item h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+    }
+
+    .project-item .meta-line {
+      margin-bottom: 18px;
+      color: var(--link);
+      font-size: 12.5px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .project-item ul {
+      padding-left: 18px;
+      color: #5e6b7c;
+      font-size: 13.5px;
+    }
+
+    /* ── EXPERIENCE & EDUCATION ── */
+    .experience-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 170px 96px minmax(0, 1fr) 34px;
+      align-items: center;
+      gap: 24px;
+      min-height: 170px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .experience-date {
+      align-self: start;
+      padding-top: 8px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .experience-logo {
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      border: 1px solid #d7e1ec;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #eef4fb, #dce8f5);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .experience-logo.education {
+      background: #fff;
+      color: #8c1735;
+      font-family: Georgia, serif;
+      font-size: 30px;
+    }
+
+    .experience-logo.has-image {
+      background: #fff;
+    }
+
+    .experience-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 9px;
+    }
+
+    .experience-logo.military img { padding: 5px; }
+
+    .experience-logo.korea img {
+      padding: 6px 14px 13px;
+    }
+
+    .experience-logo.hongik img {
+      padding: 0;
+      transform: scale(1.42);
+    }
+
+    .experience-content h3 {
+      margin-bottom: 4px;
+      color: var(--text-primary);
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .experience-org {
+      margin-bottom: 8px;
+      color: var(--link);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .experience-org span {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .experience-org a,
+    .experience-description a {
+      color: var(--link);
+      font-weight: 700;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    .experience-org a:hover,
+    .experience-description a:hover {
+      text-decoration: underline;
+    }
+
+    .experience-description {
+      color: #667085;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .experience-arrow {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: var(--link);
+      font-size: 24px;
+      line-height: 1;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .experience-arrow:hover {
+      background: var(--surface-strong);
+      transform: translateX(3px);
+    }
+
+    .chip-row a,
+    .link-row a {
+      border-radius: 8px;
+      font-weight: 650;
+    }
+
+    #cv .cv-table {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+    }
+
+    .cv-table td { padding: 20px 24px; }
+    .cv-table td:first-child { width: 180px; padding-left: 28px; }
+
+    #music {
+      position: relative;
+    }
+
+    #music > h2 {
+      font-size: 28px !important;
+      letter-spacing: -0.025em;
+    }
+
+    .mc-wrap {
+      border-color: var(--border);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(29, 50, 80, 0.09);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .mc-player {
+      gap: 34px;
+      padding: 30px;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(189, 211, 234, 0.42), transparent 28%),
+        linear-gradient(115deg, #f8fbff 0%, #ffffff 72%);
+    }
+
+    .mc-art {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0d2d52 0%, #1c5b92 100%);
+      box-shadow: 0 16px 32px rgba(17, 55, 94, 0.2);
+    }
+
+    .mc-art::before,
+    .mc-art::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 50%;
+    }
+
+    .mc-art::before {
+      width: 118px;
+      height: 118px;
+      right: -38px;
+      bottom: -46px;
+    }
+
+    .mc-art::after {
+      width: 62px;
+      height: 62px;
+      left: -24px;
+      top: -18px;
+    }
+
+    .mc-art svg {
+      position: relative;
+      z-index: 1;
+      width: 46px;
+      height: 46px;
+      fill: #dce9f6;
+    }
+
+    .mc-title {
+      margin-bottom: 5px;
+      font-size: 23px;
+      letter-spacing: -0.025em;
+    }
+
+    .mc-tag {
+      margin-bottom: 24px;
+      color: var(--link);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .mc-seek-row { margin-bottom: 20px; }
+
+    .mc-seek,
+    .mc-vol-slider {
+      background: #dbe5ef;
+    }
+
+    .mc-seek::-webkit-slider-thumb {
+      width: 15px;
+      height: 15px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px #fff, 0 0 0 5px #cad8e7;
+    }
+
+    .mc-seek::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px #fff, 0 0 0 5px #cad8e7;
+    }
+
+    .mc-controls { gap: 10px; }
+
+    .mc-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eef3f8;
+      color: #60748b;
+    }
+
+    .mc-btn:hover {
+      background: #e2ebf4;
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .mc-btn.active {
+      background: #dfeaf5;
+      color: var(--accent);
+    }
+
+    .mc-btn.active:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .mc-play-btn {
+      width: 54px;
+      height: 54px;
+      background: var(--accent);
+      box-shadow: 0 9px 20px rgba(18, 63, 115, 0.23);
+    }
+
+    .mc-play-btn:hover {
+      background: #0b315c;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .mc-vol-btn { color: #60748b; }
+    .mc-vol-btn:hover { color: var(--accent); }
+
+    .mc-vol-slider::-webkit-slider-thumb { background: var(--accent); }
+
+    .mc-tracklist {
+      padding: 18px 30px 22px;
+      border-top-color: #dfe7ef;
+      background: #f8fbfe;
+    }
+
+    .mc-tl-label {
+      margin-bottom: 12px;
+      color: #748399;
+      letter-spacing: 0.14em;
+    }
+
+    .mc-track-item {
+      margin-bottom: 4px;
+      padding: 13px 14px;
+      border-bottom-color: #e5ebf2;
+      border-radius: 10px;
+    }
+
+    .mc-track-item:hover { background: #edf4fa; }
+
+    .mc-track-item.active {
+      background: #e7f0f8;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .mc-track-item.active .mc-ti-name { color: var(--accent); }
+
+    .mc-platform {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .mc-platform-label {
+      margin-right: auto;
+      color: #68778b;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mc-platform .ext-link,
+    .mc-platform .ext-link.yt,
+    .mc-platform .ext-link.sc,
+    .mc-platform .ext-link.sp {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid #d7e1eb;
+      border-radius: 10px;
+      background: #fff;
+      color: #344054;
+      font-size: 12.5px;
+      box-shadow: 0 4px 12px rgba(29, 50, 80, 0.04);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .mc-platform .ext-link:hover {
+      border-color: #9fb4ca;
+      box-shadow: 0 8px 18px rgba(29, 50, 80, 0.09);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .mc-platform .ext-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mc-platform .ext-link.yt svg { fill: #e62117; }
+    .mc-platform .ext-link.sc svg { fill: #f05a24; }
+    .mc-platform .ext-link.sp svg { fill: #1aa34a; }
+
+    main > section#contact {
+      margin-top: 88px;
+      padding: 54px !important;
+      border-radius: 22px;
+      background: #102e52;
+      color: #fff;
+    }
+
+    #contact .section-title,
+    #contact a { color: #fff; }
+    #contact .section-title::after { background: #8db5dc; }
+    #contact > p { color: #cdd9e7 !important; }
+    #contact .contact-list li { color: #fff; }
+    #contact .contact-list .label { color: #9fb5cd; }
+
+    footer {
+      max-width: none;
+      margin-top: 0;
+      padding: 36px 24px;
+      border: 0;
+      background: #0b213c;
+      color: #afc0d4;
+    }
+
+    @media (max-width: 900px) {
+      nav .nav-inner { padding: 0 28px; }
+      #hero {
+        min-height: auto;
+        padding: 68px 32px 76px;
+        grid-template-columns: 1fr 280px;
+        gap: 42px;
+      }
+      #hero h1 { font-size: clamp(44px, 7vw, 58px); }
+      #hero .hero-right { width: 270px; }
+      #hero .hero-photo-frame { width: 270px; height: 360px; }
+      .project-list { grid-template-columns: 1fr; }
+      .project-item, .project-item:last-child { min-height: 0; }
+      .experience-item {
+        grid-template-columns: 130px 82px minmax(0, 1fr) 34px;
+        gap: 18px;
+      }
+      .experience-logo { width: 74px; height: 74px; }
+      .mc-player { gap: 26px; padding: 26px; }
+      .mc-art { width: 136px; height: 136px; }
+    }
+
+    @media (max-width: 680px) {
+      nav .nav-inner {
+        height: 68px;
+        padding: 0 18px;
+      }
+      nav .nav-name { font-size: 17px; }
+      nav ul {
+        gap: 15px;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      nav ul li:nth-child(1),
+      nav ul li:nth-child(4) { display: none; }
+      nav ul a { padding: 25px 0 23px; font-size: 11.5px; }
+      nav ul a::after { bottom: 17px; }
+
+      #hero {
+        padding: 50px 20px 62px;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        gap: 48px;
+      }
+      #hero .hero-left { width: 100%; }
+      #hero .hero-right { order: 0; width: 270px; align-self: center; align-items: center; }
+      #hero .hero-right::before { top: -14px; right: -14px; }
+      #hero .hero-photo-frame { width: 270px; height: 360px; }
+      #hero h1 { font-size: clamp(43px, 13vw, 56px); }
+      #hero .hero-about { font-size: 15px; }
+      #hero .hero-interests { justify-content: flex-start; }
+      #hero .link-row { justify-content: flex-start; }
+      #hero .hero-cv { text-align: left; }
+
+      main > section:not(#hero) {
+        width: min(calc(100% - 40px), var(--max-width));
+        padding-top: 82px;
+      }
+      .section-title { margin-bottom: 32px; }
+      .project-item, .project-item:last-child { padding: 23px; }
+      .experience-item {
+        grid-template-columns: 64px minmax(0, 1fr) 28px;
+        grid-template-areas:
+          "date date date"
+          "logo content arrow";
+        gap: 14px 16px;
+        min-height: 0;
+        padding: 26px 0;
+      }
+      .experience-date { grid-area: date; padding: 0; font-size: 12px; }
+      .experience-logo { grid-area: logo; width: 64px; height: 64px; border-radius: 13px; }
+      .experience-content { grid-area: content; }
+      .experience-content h3 { font-size: 17px; }
+      .experience-description { font-size: 13.5px; }
+      .experience-arrow { grid-area: arrow; width: 28px; height: 28px; }
+      .mc-wrap { border-radius: 16px; }
+      .mc-player {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 24px 18px 22px;
+      }
+      .mc-art {
+        align-self: center;
+        width: 132px;
+        height: 132px;
+      }
+      .mc-title { font-size: 19px; text-align: center; }
+      .mc-tag { margin-bottom: 18px; text-align: center; }
+      .mc-controls { justify-content: center; flex-wrap: wrap; }
+      .mc-vol {
+        width: 100%;
+        margin: 4px 0 0;
+        justify-content: center;
+      }
+      .mc-vol-slider { width: 96px; }
+      .mc-tracklist { padding: 15px 12px 16px; }
+      .mc-track-item { gap: 10px; padding: 12px 10px; }
+      .mc-platform {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 14px;
+      }
+      .mc-platform-label {
+        grid-column: 1 / -1;
+        margin: 0 0 3px;
+        text-align: left;
+      }
+      .mc-platform .ext-link,
+      .mc-platform .ext-link.yt,
+      .mc-platform .ext-link.sc,
+      .mc-platform .ext-link.sp {
+        justify-content: center;
+        min-width: 0;
+        padding: 0 9px;
+        font-size: 11.5px;
+      }
+      main > section#contact {
+        width: calc(100% - 28px) !important;
+        margin-top: 62px;
+        padding: 36px 24px !important;
+      }
+      .contact-list li { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
   </style>
 </head>
 <body>
@@ -1268,7 +2111,7 @@
       <a class="nav-name" href="./">Seungwoo Kang</a>
       <ul>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#cv">CV</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#music">Music</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -1280,7 +2123,8 @@
     <!-- ── HERO ── -->
     <section id="hero">
       <div class="hero-left">
-        <h1>Hi, I'm Seungwoo Kang.</h1>
+        <p class="hero-kicker">Researcher · Engineer · Musician</p>
+        <h1>Seungwoo Kang</h1>
         <p class="hero-about">
           I am a final-year undergraduate student at <strong>Hongik University</strong>, studying <strong>Computer Engineering</strong>.
           I was previously a research intern at <a href="https://sites.google.com/view/scai-lab/" target="_blank" rel="noopener"><strong>SCAI Lab</strong></a>, Chung-Ang University.
@@ -1294,11 +2138,13 @@
           <li>Robot Learning</li>
           <li>Robotic Manipulation</li>
         </ul>
-        <p class="hero-cv">See my CV <a href="CV_Seungwookang.pdf" target="_blank" rel="noopener">here</a>.</p>
+        <p class="hero-cv">View my academic profile <a href="CV_Seungwookang.pdf" target="_blank" rel="noopener">Open CV</a></p>
       </div>
 
       <div class="hero-right">
-        <img class="hero-photo" src="프사.JPG" alt="Seungwoo Kang" />
+        <div class="hero-photo-frame">
+          <img class="hero-photo" src="profile-beach.JPG" alt="Seungwoo Kang" />
+        </div>
         <div class="icon-links">
           <!-- GitHub -->
           <a href="https://github.com/KSW11390" title="GitHub" target="_blank" rel="noopener">
@@ -1367,27 +2213,61 @@
       </div>
     </section>
 
-    <!-- ── CV ── -->
-    <section id="cv">
-      <p class="section-title">CV</p>
-      <table class="cv-table">
-        <tr>
-          <td>Education</td>
-          <td>B.S. Computer Engineering, Hongik University, 2020–</td>
-        </tr>
-        <tr>
-          <td>Research</td>
-          <td>SCAI Lab, Chung-Ang University &middot; advised by Prof. Ji Won Yoon &middot; Jan&ndash;May 2026</td>
-        </tr>
-        <tr>
-          <td>Skills</td>
-          <td>Python &middot; C/C++ &middot; Swift</td>
-        </tr>
-      </table>
-      <div class="cv-download">
-        <div class="link-row">
-          <a href="CV_Seungwookang.pdf" download class="primary">Download Full CV (PDF)</a>
-        </div>
+    <!-- ── EXPERIENCE & EDUCATION ── -->
+    <section id="experience">
+      <p class="section-title">Experience &amp; Education</p>
+      <div class="experience-list">
+        <article class="experience-item">
+          <p class="experience-date">2026.08 &ndash; Present</p>
+          <div class="experience-logo has-image korea">
+            <img src="logo-korea-university.svg" alt="Korea University logo" />
+          </div>
+          <div class="experience-content">
+            <h3>Research Intern</h3>
+            <p class="experience-org"><a href="https://utl.korea.ac.kr/" target="_blank" rel="noopener">UTL Lab</a> <span>&middot; Korea University</span></p>
+            <p class="experience-description">Universal Transfer Learning Laboratory, advised by Prof. Donghyun Kim.</p>
+          </div>
+          <a class="experience-arrow" href="https://utl.korea.ac.kr/" target="_blank" rel="noopener" aria-label="Visit Korea University lab">&rarr;</a>
+        </article>
+
+        <article class="experience-item">
+          <p class="experience-date">2026.01 &ndash; 2026.05</p>
+          <div class="experience-logo has-image">
+            <img src="logo-chung-ang-university.svg" alt="Chung-Ang University logo" />
+          </div>
+          <div class="experience-content">
+            <h3>Research Intern</h3>
+            <p class="experience-org"><a href="https://sites.google.com/view/scai-lab/" target="_blank" rel="noopener">SCAI Lab</a> <span>&middot; Chung-Ang University</span></p>
+            <p class="experience-description">Speech &amp; Conversational AI Laboratory, advised by Prof. Ji Won Yoon.</p>
+          </div>
+          <a class="experience-arrow" href="https://sites.google.com/view/scai-lab/" target="_blank" rel="noopener" aria-label="Visit SCAI Lab">&rarr;</a>
+        </article>
+
+        <article class="experience-item">
+          <p class="experience-date">2021.09 &ndash; 2023.03</p>
+          <div class="experience-logo has-image military">
+            <img src="logo-typhoon-division.png" alt="Typhoon Division emblem" />
+          </div>
+          <div class="experience-content">
+            <h3>Military Service</h3>
+            <p class="experience-org">Republic of Korea Army</p>
+            <p class="experience-description">Buddy enlistment with <a href="https://gibsonlee01.github.io/" target="_blank" rel="noopener">Jiwoo Lee</a>.</p>
+          </div>
+          <span aria-hidden="true"></span>
+        </article>
+
+        <article class="experience-item">
+          <p class="experience-date">2020 &ndash; Present</p>
+          <div class="experience-logo has-image education hongik">
+            <img src="logo-hongik-university.png" alt="Hongik University logo" />
+          </div>
+          <div class="experience-content">
+            <h3>B.S. in Computer Engineering</h3>
+            <p class="experience-org"><a href="https://www.hongik.ac.kr/kr/index.do" target="_blank" rel="noopener">Hongik University</a></p>
+            <p class="experience-description">Undergraduate studies in computer engineering.</p>
+          </div>
+          <a class="experience-arrow" href="https://www.hongik.ac.kr/kr/index.do" target="_blank" rel="noopener" aria-label="Visit Hongik University">&rarr;</a>
+        </article>
       </div>
     </section>
 
@@ -1500,11 +2380,11 @@
       <ul class="contact-list">
         <li>
           <span class="label">Email</span>
-          <a href="mailto:[이메일 주소]">swkang6348 (at) naver.com </a>
+          <a href="mailto:swkang6348@naver.com">swkang6348 (at) naver.com</a>
         </li>
         <li>
           <span class="label">GitHub</span>
-          <a href="#">https://github.com/KSW11390</a>
+          <a href="https://github.com/KSW11390" target="_blank" rel="noopener">github.com/KSW11390</a>
         </li>
       </ul>
     </section>
@@ -1512,7 +2392,7 @@
   </main>
 
   <footer>
-    &copy; 2026 [Seungwoo Kang]. Built with care.
+    &copy; 2026 Seungwoo Kang. Built with care.
   </footer>
 
   <script>
