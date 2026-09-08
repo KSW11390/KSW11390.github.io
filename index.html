@@ -1263,15 +1263,16 @@
        2026 visual refresh — spacious academic / lab-style layout
        ───────────────────────────────────────────────────────────── */
     :root {
-      --text-primary: #111827;
+      --text-primary: #172c45;
       --text-secondary: #344054;
       --text-muted: #667085;
-      --border: #dfe6ef;
+      --border: #e4eaf1;
       --bg: #ffffff;
-      --accent: #123f73;
-      --link: #174f8a;
-      --surface: #f5f8fc;
-      --surface-strong: #eaf1f8;
+      --accent: #164d82;
+      --link: #164d82;
+      --surface: #fafcfe;
+      --surface-strong: #f0f5fa;
+      --blue-wash: rgba(130, 176, 221, 0.12);
       --max-width: 1180px;
     }
 
@@ -1352,13 +1353,13 @@
       align-items: center;
       gap: 76px;
       background:
-        radial-gradient(circle at 78% 22%, rgba(198, 216, 238, 0.62), transparent 34%),
-        linear-gradient(115deg, #f8fbff 0%, #eef4fb 100%);
+        radial-gradient(ellipse at 82% 28%, var(--blue-wash), transparent 58%),
+        #ffffff;
       overflow: hidden;
     }
 
     #hero::before {
-      content: "";
+      content: none;
       position: absolute;
       width: 360px;
       height: 360px;
@@ -1476,7 +1477,7 @@
       width: 72%;
       height: 88%;
       border-radius: 18px;
-      background: #cfdeee;
+      background: #f5f8fc;
     }
 
     #hero .hero-photo-frame {
@@ -1484,7 +1485,7 @@
       height: 420px;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 55px rgba(28, 48, 78, 0.22);
+      box-shadow: 0 18px 44px rgba(28, 48, 78, 0.12);
       background: #cfdeee;
     }
 
@@ -1553,13 +1554,13 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       background: #fff;
-      box-shadow: 0 10px 32px rgba(29, 50, 80, 0.06);
+      box-shadow: 0 6px 22px rgba(29, 50, 80, 0.035);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .project-item:hover {
       transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(29, 50, 80, 0.12);
+      box-shadow: 0 12px 30px rgba(29, 50, 80, 0.08);
     }
 
     .project-item h3 {
@@ -1740,7 +1741,7 @@
       border-color: var(--border);
       border-radius: 20px;
       background: #fff;
-      box-shadow: 0 18px 48px rgba(29, 50, 80, 0.09);
+      box-shadow: 0 10px 32px rgba(29, 50, 80, 0.045);
       overflow: hidden;
       margin-bottom: 18px;
     }
@@ -1749,8 +1750,8 @@
       gap: 34px;
       padding: 30px;
       background:
-        radial-gradient(circle at 8% 15%, rgba(189, 211, 234, 0.42), transparent 28%),
-        linear-gradient(115deg, #f8fbff 0%, #ffffff 72%);
+        radial-gradient(ellipse at 0% 0%, var(--blue-wash), transparent 55%),
+        #ffffff;
     }
 
     .mc-art {
@@ -1759,8 +1760,8 @@
       height: 150px;
       border-radius: 18px;
       overflow: hidden;
-      background: linear-gradient(145deg, #0d2d52 0%, #1c5b92 100%);
-      box-shadow: 0 16px 32px rgba(17, 55, 94, 0.2);
+      background: linear-gradient(145deg, #153b64 0%, var(--accent) 100%);
+      box-shadow: 0 10px 24px rgba(17, 55, 94, 0.12);
     }
 
     .mc-art::before,
@@ -1834,18 +1835,18 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: #eef3f8;
+      background: var(--surface-strong);
       color: #60748b;
     }
 
     .mc-btn:hover {
-      background: #e2ebf4;
+      background: #eaf1f8;
       color: var(--accent);
       transform: translateY(-2px);
     }
 
     .mc-btn.active {
-      background: #dfeaf5;
+      background: #e8f0f8;
       color: var(--accent);
     }
 
@@ -1858,7 +1859,7 @@
       width: 54px;
       height: 54px;
       background: var(--accent);
-      box-shadow: 0 9px 20px rgba(18, 63, 115, 0.23);
+      box-shadow: 0 6px 16px rgba(18, 63, 115, 0.15);
     }
 
     .mc-play-btn:hover {
@@ -1873,8 +1874,8 @@
 
     .mc-tracklist {
       padding: 18px 30px 22px;
-      border-top-color: #dfe7ef;
-      background: #f8fbfe;
+      border-top-color: var(--border);
+      background: #ffffff;
     }
 
     .mc-tl-label {
@@ -1890,10 +1891,10 @@
       border-radius: 10px;
     }
 
-    .mc-track-item:hover { background: #edf4fa; }
+    .mc-track-item:hover { background: var(--surface); }
 
     .mc-track-item.active {
-      background: #e7f0f8;
+      background: var(--surface-strong);
       box-shadow: inset 3px 0 0 var(--accent);
     }
 
@@ -1946,32 +1947,36 @@
       height: 16px;
     }
 
-    .mc-platform .ext-link.yt svg { fill: #e62117; }
-    .mc-platform .ext-link.sc svg { fill: #f05a24; }
-    .mc-platform .ext-link.sp svg { fill: #1aa34a; }
+    .mc-platform .ext-link.yt svg,
+    .mc-platform .ext-link.sc svg,
+    .mc-platform .ext-link.sp svg { fill: var(--accent); }
 
     main > section#contact {
       margin-top: 88px;
       padding: 54px !important;
+      border: 1px solid var(--border);
       border-radius: 22px;
-      background: #102e52;
-      color: #fff;
+      background:
+        radial-gradient(ellipse at 100% 100%, var(--blue-wash), transparent 65%),
+        #ffffff;
+      color: var(--text-secondary);
     }
 
-    #contact .section-title,
-    #contact a { color: #fff; }
-    #contact .section-title::after { background: #8db5dc; }
-    #contact > p { color: #cdd9e7 !important; }
-    #contact .contact-list li { color: #fff; }
-    #contact .contact-list .label { color: #9fb5cd; }
+    #contact .section-title { color: var(--text-primary); }
+    #contact a { color: var(--link); }
+    #contact .section-title::after { background: var(--accent); }
+    #contact > p { color: var(--text-muted) !important; }
+    #contact .contact-list li { color: var(--text-secondary); }
+    #contact .contact-list .label { color: var(--text-muted); }
 
     footer {
       max-width: none;
       margin-top: 0;
       padding: 36px 24px;
       border: 0;
-      background: #0b213c;
-      color: #afc0d4;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
     }
 
     @media (max-width: 900px) {
@@ -2100,6 +2105,95 @@
         padding: 36px 24px !important;
       }
       .contact-list li { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+/* Mobile usability: keep every destination and control reachable. */
+    :root { --nav-offset: 96px; }
+    main > section:not(#hero) { scroll-margin-top: var(--nav-offset); }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .mc-title { white-space: normal; overflow-wrap: anywhere; }
+    .mc-ti-name, .experience-content, .contact-list a { overflow-wrap: anywhere; }
+    .mc-ti-name, .mc-ti-sub { display: block; }
+    .mc-track-item {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      text-align: left;
+      font: inherit;
+    }
+    .mc-ti-dur { flex-shrink: 0; }
+    .mc-btn, .mc-vol-btn { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+    .icon-links a, .mc-platform .ext-link { min-height: 44px; min-width: 44px; }
+    .mc-seek, .mc-vol-slider {
+      min-width: 0;
+      height: 44px;
+      margin: 0;
+      background-color: transparent;
+      background-image: linear-gradient(to right, var(--border), var(--border));
+      background-size: 100% 4px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .mc-vol-slider::-webkit-slider-thumb { width: 18px; height: 18px; }
+    .mc-vol-slider::-moz-range-thumb {
+      width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--accent);
+    }
+    .mc-seek::-moz-range-track, .mc-vol-slider::-moz-range-track { background: transparent; }
+
+    @media (max-width: 1000px) {
+      .mc-controls { flex-wrap: wrap; }
+      .mc-vol { flex-basis: 100%; margin-left: 0; }
+    }
+    @media (max-width: 680px) {
+      :root { --nav-offset: 112px; }
+      nav .nav-inner { height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 18px; }
+      nav .nav-name { display: flex; align-items: center; min-height: 44px; align-self: flex-start; }
+      nav ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
+      nav ul li:nth-child(1), nav ul li:nth-child(4) { display: list-item; }
+      nav ul a {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 8px 0; font-size: 13px; white-space: normal;
+      }
+      nav ul a::after { bottom: 4px; }
+      #hero .hero-about { font-size: 16px; }
+      #hero .hero-right { width: min(240px, 100%); }
+      #hero .hero-photo-frame { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+      #hero .hero-kicker { font-size: 12px; letter-spacing: 0.1em; }
+      #hero .hero-cv { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      #hero .hero-cv a { margin-left: 0; }
+      .experience-item {
+        position: relative; grid-template-columns: 64px minmax(0, 1fr);
+        grid-template-areas: "date date" "logo content"; align-items: start;
+      }
+      .experience-date { padding-right: 52px; min-height: 22px; white-space: normal; }
+      .experience-arrow { position: absolute; top: 15px; right: 0; width: 44px; height: 44px; }
+      .experience-description { font-size: 14px; }
+      .project-item ul { font-size: 14px; }
+      .mc-controls {
+        display: grid; grid-template-columns: repeat(2, 44px) 50px repeat(2, 44px);
+        gap: 4px; justify-content: center;
+      }
+      .mc-play-btn { width: 50px; height: 50px; }
+      .mc-vol { grid-column: 1 / -1; width: 100%; }
+      .mc-track-item { min-height: 60px; }
+      .mc-platform { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mc-platform .ext-link { min-height: 44px; }
+      .mc-platform .ext-link svg { flex-shrink: 0; }
+      .contact-list a { max-width: 100%; }
+    }
+    @media (max-width: 380px) {
+      .experience-item { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+      .experience-logo { width: 52px; height: 52px; }
+    }
+    @media (max-width: 400px) {
+      .mc-platform { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -2295,12 +2389,12 @@
             <!-- seek -->
             <div class="mc-seek-row">
               <span class="mc-time" id="mcCur">0:00</span>
-              <input type="range" class="mc-seek" id="mcSeek" value="0" min="0" step="0.01" />
+              <input type="range" class="mc-seek" id="mcSeek" aria-label="Playback position" value="0" min="0" step="0.01" />
               <span class="mc-time right" id="mcDur">0:00</span>
             </div>
             <!-- controls -->
             <div class="mc-controls">
-              <button class="mc-btn" id="mcShuffle" title="Shuffle">
+              <button class="mc-btn" id="mcShuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false">
                 <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
               </button>
               <button class="mc-btn" id="mcPrev" title="Previous">
@@ -2312,14 +2406,14 @@
               <button class="mc-btn" id="mcNext" title="Next">
                 <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm2-8.14L11.03 12 8 14.14V9.86zM16 6h2v12h-2z"/></svg>
               </button>
-              <button class="mc-btn" id="mcRepeat" title="Repeat">
+              <button class="mc-btn" id="mcRepeat" title="Repeat" aria-label="Repeat off" aria-pressed="false">
                 <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
               </button>
               <div class="mc-vol">
-                <button class="mc-vol-btn" id="mcVolBtn">
+                <button class="mc-vol-btn" id="mcVolBtn" aria-label="Mute" aria-pressed="false">
                   <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                 </button>
-                <input type="range" class="mc-vol-slider" id="mcVol" min="0" max="1" step="0.05" value="1" />
+                <input type="range" class="mc-vol-slider" id="mcVol" aria-label="Volume" min="0" max="1" step="0.05" value="1" />
               </div>
             </div>
           </div>
@@ -2329,30 +2423,30 @@
         <div class="mc-tracklist">
           <p class="mc-tl-label">Tracklist</p>
           <div id="mcTrackList">
-            <div class="mc-track-item active" data-idx="0">
+            <button type="button" class="mc-track-item active" data-idx="0">
               <span class="mc-ti-num">01</span>
-              <div class="mc-ti-info">
-                <p class="mc-ti-name">What if (feat. HarryChild)</p>
-                <p class="mc-ti-sub">NIVV</p>
-              </div>
+              <span class="mc-ti-info">
+                <span class="mc-ti-name">What if (feat. HarryChild)</span>
+                <span class="mc-ti-sub">NIVV</span>
+              </span>
               <span class="mc-ti-dur" id="dur0">—</span>
-            </div>
-            <div class="mc-track-item" data-idx="1">
+            </button>
+            <button type="button" class="mc-track-item" data-idx="1">
               <span class="mc-ti-num">02</span>
-              <div class="mc-ti-info">
-                <p class="mc-ti-name">Show (Inst.)</p>
-                <p class="mc-ti-sub">NIVV</p>
-              </div>
+              <span class="mc-ti-info">
+                <span class="mc-ti-name">Show (Inst.)</span>
+                <span class="mc-ti-sub">NIVV</span>
+              </span>
               <span class="mc-ti-dur" id="dur1">—</span>
-            </div>
-            <div class="mc-track-item" data-idx="2">
+            </button>
+            <button type="button" class="mc-track-item" data-idx="2">
               <span class="mc-ti-num">03</span>
-              <div class="mc-ti-info">
-                <p class="mc-ti-name">Runway (Inst.)</p>
-                <p class="mc-ti-sub">NIVV</p>
-              </div>
+              <span class="mc-ti-info">
+                <span class="mc-ti-name">Runway (Inst.)</span>
+                <span class="mc-ti-sub">NIVV</span>
+              </span>
               <span class="mc-ti-dur" id="dur2">—</span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -2368,7 +2462,7 @@
           <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify</a>
       </div>
 
-      <audio id="mcAudio" preload="auto"></audio>
+      <audio id="mcAudio" preload="metadata"></audio>
     </section>
 
     <!-- ── CONTACT ── -->
@@ -2445,7 +2539,7 @@
 
     function setSeekFill() {
       const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-      seek.style.background = `linear-gradient(to right, var(--accent) ${pct}%, var(--border) 0%)`;
+      seek.style.backgroundImage = `linear-gradient(to right, var(--accent) ${pct}%, var(--border) 0%)`;
     }
 
     /* ── 트랙 로드 ── */
@@ -2467,12 +2561,15 @@
     /* ── 재생 UI ── */
     function setPlaying(state) {
       wrap.classList.toggle('playing', state);
+      playBtn.setAttribute('aria-label', state ? 'Pause' : 'Play');
       playIcon.querySelector('path').setAttribute('d', state ? PAUSE_PATH : PLAY_PATH);
     }
 
     /* ── Repeat UI (0→전체 아이콘 dim, 1→전체 아이콘 accent, 2→한곡 아이콘 accent) ── */
     function setRepeatUI() {
       const path = repBtn.querySelector('path');
+      repBtn.setAttribute('aria-label', ['Repeat off', 'Repeat all', 'Repeat one'][repeatMode]);
+      repBtn.setAttribute('aria-pressed', String(repeatMode !== 0));
       if (repeatMode === 0) {
         repBtn.classList.remove('active');
         path.setAttribute('d', REP_ALL_PATH);
@@ -2522,7 +2619,9 @@
 
     /* ── 초기화 ── */
     tracks.forEach((t, i) => {
-      const tmp = new Audio(encodeURIComponent(t.file));
+      const tmp = new Audio();
+      tmp.preload = 'metadata';
+      tmp.src = encodeURIComponent(t.file);
       tmp.addEventListener('loadedmetadata', () => {
         const el = document.getElementById('dur' + i);
         if (el) el.textContent = fmt(tmp.duration);
@@ -2531,7 +2630,7 @@
 
     loadTrack(0, false);
     setRepeatUI();
-    volSlider.style.background = `linear-gradient(to right, var(--accent) 100%, var(--border) 0%)`;
+    volSlider.style.backgroundImage = `linear-gradient(to right, var(--accent) 100%, var(--border) 0%)`;
 
     /* ── 이벤트 리스너 ── */
     playBtn.addEventListener('click', () => {
@@ -2587,6 +2686,7 @@
     shuffBtn.addEventListener('click', () => {
       shuffled = !shuffled;
       shuffBtn.classList.toggle('active', shuffled);
+      shuffBtn.setAttribute('aria-pressed', String(shuffled));
       if (shuffled) newShuffle();
     });
 
@@ -2599,13 +2699,17 @@
       audio.volume = parseFloat(volSlider.value);
       muted = (parseFloat(volSlider.value) === 0);
       audio.muted = muted;
+      volBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+      volBtn.setAttribute('aria-pressed', String(muted));
       volBtn.querySelector('path').setAttribute('d', muted ? MUTE_PATH : VOL_PATH);
-      volSlider.style.background = `linear-gradient(to right, var(--accent) ${volSlider.value * 100}%, var(--border) 0%)`;
+      volSlider.style.backgroundImage = `linear-gradient(to right, var(--accent) ${volSlider.value * 100}%, var(--border) 0%)`;
     });
 
     volBtn.addEventListener('click', () => {
       muted = !muted;
       audio.muted = muted;
+      volBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+      volBtn.setAttribute('aria-pressed', String(muted));
       volBtn.querySelector('path').setAttribute('d', muted ? MUTE_PATH : VOL_PATH);
     });
 
